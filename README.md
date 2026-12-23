@@ -1,6 +1,10 @@
 # MAD AI Research Center
 
-Repository of reproducible technical notes, benchmarks, and software verification packages produced by MAD AI Research Center (led by Egor Madyar).
+## About MAD AI Research Center
+
+MAD AI Research Center is an independent research initiative founded and directed by Egor Madyar (`@egorcagood`). Our work focuses on analyzing public astronomical archives (such as TESS and Kepler), testing the reproducibility and statistical behavior of open-source exoplanet search pipelines, and exploring systematic blind spots in transit detection using AI-assisted workflows under human oversight.
+
+We publish self-contained technical notes, minimal reproducible examples, regression tests, and control benchmarks whenever our verification work uncovers behavior that may be useful to scientific software maintainers or the broader research community.
 
 ## Scientific Contribution 001: Photometric Error Propagation in `lightkurve==2.6.0` (`LightCurve.bin()`) and Downstream Effect on `mono-cbp==0.1.9`
 

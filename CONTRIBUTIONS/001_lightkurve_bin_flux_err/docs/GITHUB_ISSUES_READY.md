@@ -1,6 +1,6 @@
 # Prepared GitHub Issue Texts
 
-These texts were prepared for direct submission to `lightkurve/lightkurve` and `bdrdavies/mono-cbp` following human review by Egor Madyar.
+These texts were submitted to `lightkurve/lightkurve` (Issue #1609: https://github.com/lightkurve/lightkurve/issues/1609) and `bdrdavies/mono-cbp` (Issue #1: https://github.com/bdrdavies/mono-cbp/issues/1) following human review by Egor Madyar.
 
 ---
 
@@ -113,7 +113,7 @@ Thank you for making `mono-cbp` publicly available. While benchmarking `mono-cbp
 
 In `pyproject.toml`, `mono-cbp==0.1.9` declares `lightkurve>=2.0.0` with no upper version pin. On 2026-04-16, `lightkurve==2.6.0` was released with PR #1499, which changed `LightCurve.bin()` from computing the propagated error of the mean (`sqrt(sum(sigma_i^2)) / N`) to computing the unscaled RMS of input errors (`sqrt(sum(sigma_i^2) / N)`).
 
-We have opened an upstream issue asking the Lightkurve maintainers to clarify this behavior: `<LINK_TO_LIGHTKURVE_ISSUE>`.
+We have opened an upstream issue asking the Lightkurve maintainers to clarify this behavior: https://github.com/lightkurve/lightkurve/issues/1609.
 
 Because `mono_cbp/utils/data.py:226` (`bin_to_long_cadence`, called from `data.py:301` and `transit_finding/finder.py:283-284`) uses `lc.bin(time_bin_size=30 * u.minute)`, fresh installations running `lightkurve==2.6.0` receive `flux_err` inflated by `sqrt(N_bin)` relative to the white-noise standard error of the mean:
 

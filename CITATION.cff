@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this technical note, reproduction scripts, or benchmark dataset, please cite it as below."
+type: software
+title: "Photometric Error Propagation in Lightkurve 2.6.0 LightCurve.bin() and Downstream Impact on Single-Transit Model Comparison (Scientific Contribution 001)"
+version: "2026.12.23"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/egorcagood/MAD-AI-RESEARCH"
+authors:
+  - family-names: "Madyar"
+    given-names: "Egor"
+    affiliation: "MAD AI Research Center"
+keywords:
+  - lightkurve
+  - mono-cbp
+  - tess
+  - exoplanets
+  - circumbinary-planets
+  - photometry
+  - error-propagation
+  - correlated-noise
+abstract: "Reproducible investigation, minimal reproducible example, regression test suite, proposed patch, and matched-FPR benchmark evaluating the change in LightCurve.bin() flux_err propagation introduced in lightkurve 2.6.0 (PR #1499) and its downstream effect on AIC-based single-transit classification in mono-cbp 0.1.9."

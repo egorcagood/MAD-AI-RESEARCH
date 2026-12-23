@@ -1,0 +1,39 @@
+diff --git a/src/lightkurve/lightcurve.py b/src/lightkurve/lightcurve.py
+index 518b3e99..00000000 100644
+--- a/src/lightkurve/lightcurve.py
++++ b/src/lightkurve/lightcurve.py
+@@ -165,10 +165,10 @@
+ 
+ 
+ def rmse(x):
+-    """Root Mean Square Error implementation for `bin`"""
++    """Propagated uncertainty of the arithmetic mean for `bin`."""
+     if np.any(np.isfinite(x)):
+-        return np.sqrt(np.nansum(x**2) / np.nansum(np.isfinite(x)))
++        return np.sqrt(np.nansum(x**2)) / np.nansum(np.isfinite(x))
+     else:
+         return np.nan
+ 
+@@ -193,7 +193,7 @@ def rmse_reduceat(values, indices):
+     # for bins with all masked values / nan, i.e., count is 0, the result should be nan
+     count[count == 0] = np.nan
+ 
+-    return np.sqrt(sum_of_squares / count)
++    return np.sqrt(sum_of_squares) / count
+ 
+ 
+ rmse.reduceat = rmse_reduceat
+diff --git a/tests/test_lightcurve.py b/tests/test_lightcurve.py
+index 79f804a5..00000000 100644
+--- a/tests/test_lightcurve.py
++++ b/tests/test_lightcurve.py
+@@ -605,7 +605,7 @@ def test_rmse():
+     # ensure RMS implementation correctly handles np.nan and masked values
+     n = np.nan  # for shorthand below
+     data = [n, 3, 4, 9, n]
+     mask = [0, 0, 0, 1, 1]
+-    expected = np.sqrt((3**2 + 4**2) / 2)  # 3.535
++    expected = np.sqrt(3**2 + 4**2) / 2  # 2.5 (error of the mean over 2 valid points)
+ 
+     # type astropy MaskedNDArray from MaskedQuantity, typical for SPOC TESS lightcurve
+     vals = Masked(data * u.dimensionless_unscaled, mask=mask).value
